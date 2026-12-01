@@ -447,7 +447,6 @@ return {
       </div>
     `
   };
-},
   
       eventDidMount: function(info) {
         const lines =
