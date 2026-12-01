@@ -384,7 +384,16 @@ window.onload = async () => {
       `
     };
   },
-      
+  
+      eventDidMount: function(info) {
+        const lines =
+            info.el.innerText
+                .split('\n')
+                .filter(x => x.trim());
+
+        info.el.title = lines.join('\n');
+  },
+    
       //businessHours: {  
         //daysOfWeek: [1, 2, 3, 4, 5],
         //startTime: "09:30",
