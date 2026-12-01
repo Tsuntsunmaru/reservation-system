@@ -391,46 +391,48 @@ eventContent: function(arg) {
   // 60分钟以上
   if (durationMin >= 60) {
 
-return {
-  html: `
-<div style="
-    display:flex;
-    flex-direction:column;
-    height:100%;
-    padding:2px;
-    overflow:hidden;
-">
+    return {
+      html: `
+        <div style="
+          display:flex;
+          flex-direction:column;
+          height:100%;
+          padding:2px;
+          overflow:hidden;
+        ">
 
-    <div style="
-        flex:1;
+          <div style="
+            flex:1;
 
-        font-size:11px;
-        font-weight:bold;
-        line-height:1.2;
+            font-size:11px;
+            font-weight:bold;
+            line-height:1.2;
 
-        overflow:hidden;
+            overflow:hidden;
 
-        display:-webkit-box;
-        -webkit-box-orient:vertical;
-        -webkit-line-clamp:3;
-    ">
-        ${title}
-    </div>
+            display:-webkit-box;
+            -webkit-box-orient:vertical;
+            -webkit-line-clamp:2;
+          ">
+            ${title}
+          </div>
 
-    <div style="
-        flex-shrink:0;
+          <div style="
+            flex-shrink:0;
 
-        font-size:10px;
-        white-space:nowrap;
-        overflow:hidden;
-        text-overflow:ellipsis;
-    ">
-        ◆ ${user}
-    </div>
+            font-size:10px;
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow:ellipsis;
+          ">
+            ◆ ${user}
+          </div>
 
-</div>
-`
-};
+        </div>
+      `
+    };
+
+  }
 
   // 60分钟以下（30分钟等短预约）
   return {
@@ -443,11 +445,12 @@ return {
         overflow:hidden;
         text-overflow:ellipsis;
       ">
-        ◆ ${user.split(' ')[0]} ｜ ${title}
+        ◆ ${user} ｜ ${title}
       </div>
     `
   };
-  
+
+},
       eventDidMount: function(info) {
         const lines =
             info.el.innerText
