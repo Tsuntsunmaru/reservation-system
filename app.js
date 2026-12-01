@@ -356,6 +356,8 @@ window.onload = async () => {
     
     calendar = new FullCalendar.Calendar(calendarEl, {
       initialView: "timeGridWeek",
+
+      slotEventOverlap: false,
       
       slotMinTime: "00:00:00",
       slotMaxTime: "24:00:00",
@@ -372,18 +374,70 @@ window.onload = async () => {
         minute: '2-digit',
         hour12: false
       },
-      eventContent: function(arg) {
-        return {
-          html: `
-          <div>
-          <div style="font-weight:bold;">${arg.event.title}</div>
-          <div style="font-size:11px;">
-            ${arg.event.extendedProps.user_name || ""}
+eventContent: function(arg) {
+
+  const title = arg.event.title || "";
+  const user = arg.event.extendedProps.user_name || "";
+
+  const start = arg.event.start;
+  const end = arg.event.end;
+
+  let durationMin = 60;
+
+  if (start && end) {
+    durationMin = (end - start) / 1000 / 60;
+  }
+
+  // 60分钟以上
+  if (durationMin >= 60) {
+
+    return {
+      html: `
+        <div style="
+          display:flex;
+          flex-direction:column;
+          padding:2px;
+          overflow:hidden;
+        ">
+          <div style="
+            font-size:11px;
+            font-weight:bold;
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow:ellipsis;
+          ">
+            ${title}
+          </div>
+
+          <div style="
+            font-size:10px;
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow:ellipsis;
+          ">
+            ◆ ${user}
           </div>
         </div>
       `
     };
-  },
+  }
+
+  // 60分钟以下（30分钟等短预约）
+  return {
+    html: `
+      <div style="
+        font-size:10px;
+        font-weight:bold;
+        padding:2px;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+      ">
+        ◆ ${user.split(' ')[0]} ｜ ${title}
+      </div>
+    `
+  };
+},
   
       eventDidMount: function(info) {
         const lines =
