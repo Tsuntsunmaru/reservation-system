@@ -3,4 +3,5 @@ uvicorn
 sqlalchemy
 python-jose
 psycopg2-binary
+psycopg[binary]
 passlib
