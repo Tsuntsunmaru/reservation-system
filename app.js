@@ -402,31 +402,38 @@ window.onload = async () => {
       
     
     
-      eventClick: function(info) {
-        closeAllModals();
-        const event = info.event;
-        selectedEvent = event;
+eventClick: function(info) {
+    closeAllModals();
 
-        if (event.allDay) {
-          document.getElementById("detailTitle").textContent =
-            "タイトル: " + event.title;
+    const event = info.event;
+    selectedEvent = event;
 
-          document.getElementById("detailTime").textContent =
+    document.getElementById("detailTitle").textContent =
+        "タイトル: " + event.title;
+
+    document.getElementById("detailUser").textContent =
+        "予約者: " + (event.extendedProps.user_name || "");
+
+    if (event.allDay) {
+
+        document.getElementById("detailTime").textContent =
             "時間: 終日（9:30〜18:00）";
 
-          document.getElementById("detailNote").textContent =
+        document.getElementById("detailNote").textContent =
             "備考: 本日は会議室が埋まっています";
-        } else {
-          document.getElementById("detailTitle").textContent =
-            "タイトル: " + event.title;
-          document.getElementById("detailTime").textContent =
+
+    } else {
+
+        document.getElementById("detailTime").textContent =
             `時間: ${formatDateTime(event.startStr)} ～ ${formatDateTime(event.endStr)}`;
-          document.getElementById("detailNote").textContent =
+
+        document.getElementById("detailNote").textContent =
             "備考: " + (event.extendedProps.note || "");
-        }
-          document.getElementById("overlay").style.display = "block";
-          document.getElementById("detailModal").style.display = "block";
-        },
+    }
+
+    document.getElementById("overlay").style.display = "block";
+    document.getElementById("detailModal").style.display = "block";
+},
       
       selectable: true,
       events: async function(fetchInfo, successCallback, failureCallback) {
