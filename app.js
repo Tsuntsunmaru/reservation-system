@@ -391,8 +391,8 @@ eventContent: function(arg) {
   // 60分钟以上
   if (durationMin >= 60) {
 
-    return {
-html = `
+return {
+  html: `
 <div style="
     display:flex;
     flex-direction:column;
@@ -429,7 +429,8 @@ html = `
     </div>
 
 </div>
-`;
+`
+};
 
   // 60分钟以下（30分钟等短预约）
   return {
